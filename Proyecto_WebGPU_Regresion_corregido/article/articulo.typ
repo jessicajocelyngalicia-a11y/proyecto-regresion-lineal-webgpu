@@ -5,10 +5,10 @@
 #align(center)[
   #text(size: 15pt, weight: "bold")[Implementación vectorizada de regresión lineal en WebGPU y evaluación de rendimiento frente a TensorFlow]
   #v(8pt)
-  #text(size: 11pt)[Nombre del estudiante]
+  #text(size: 11pt)[Jesica Jocelyn Galicia Barrera]
   Maestría en Inteligencia Artificial
   #v(4pt)
-  #text(size: 9pt)[Institución académica · 2026]
+  #text(size: 9pt)[TECNM Gustavo A. Madero· 2026]
 ]
 = Resumen
 Este trabajo presenta el diseño de un prototipo de regresión lineal multivariable vectorizada mediante WebGPU y el lenguaje WGSL. El algoritmo utiliza descenso de gradiente para estimar los parámetros de un modelo a partir de datos sintéticos controlados. La propuesta busca estudiar la ejecución paralela de operaciones asociadas al cálculo del gradiente directamente en el navegador y establecer un protocolo de comparación con TensorFlow.js. Se describen la formulación matemática, la organización de buffers, los kernels de cómputo y las métricas necesarias para evaluar tiempo de ejecución, error de predicción y escalabilidad. El prototipo permite modificar el número de registros, características y épocas, y genera datos deterministas para favorecer la reproducibilidad. Debido a que los tiempos dependen del hardware y del navegador, las mediciones deben realizarse en el equipo experimental y reportarse junto con sus características. Se discuten además las limitaciones de la acumulación atómica cuantizada empleada en esta versión y la necesidad de una reducción FP32 en dos etapas para una evaluación de precisión más rigurosa.
