@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Regresión lineal vectorizada: WebGPU vs TensorFlow.js</title>
+  <style>
+    body{font:16px system-ui,sans-serif;max-width:1050px;margin:32px auto;padding:0 18px;color:#172033}
+    h1{line-height:1.2} .panel{background:#f3f6fa;padding:18px;border-radius:12px;margin:16px 0}
+    button,input{font:inherit;padding:8px;margin:5px} button{cursor:pointer}
+    table{border-collapse:collapse;width:100%;margin-top:12px}td,th{border:1px solid #ccd3dd;padding:8px;text-align:left}
+    pre{white-space:pre-wrap;background:#101827;color:#e5edf8;padding:14px;border-radius:8px}
+    .muted{color:#596579;font-size:.92rem}
+  </style>
+</head>
+<body>
+<h1>Regresión lineal vectorizada: WebGPU frente a TensorFlow.js</h1>
+<p>Experimento reproducible de descenso de gradiente para regresión lineal multivariable.</p>
+<div class="panel">
+  <label>Registros (N):
+    <select id="n"><option>1000</option><option>10000</option><option>100000</option><option>1000000</option></select>
+  </label>
+  <label>Características (D): <input id="d" type="number" min="2" max="100" value="8"></label>
+  <label>Épocas: <input id="epochs" type="number" min="1" max="2000" value="100"></label>
+  <label>Tasa de aprendizaje: <input id="lr" type="number" step="0.001" value="0.03"></label>
+  <button id="run">Ejecutar WebGPU</button>
+  <button id="runTf">Ejecutar TensorFlow.js</button>
+</div>
+<div class="panel">
+  <strong>Estado:</strong> <span id="status">Esperando ejecución.</span>
+  <div id="device" class="muted"></div>
+  <pre id="output">Los resultados aparecerán aquí.</pre>
+</div>
+<h2>Resultados</h2>
+<table><thead><tr><th>Implementación</th><th>Tiempo total (ms)</th><th>MSE final</th><th>R²</th></tr></thead>
+<tbody id="results"><tr><td colspan="4">Sin resultados todavía.</td></tr></tbody></table>
+<p class="muted">Ejecutar en un navegador compatible con WebGPU (por ejemplo, Chrome/Edge actualizado). Los resultados varían según el equipo.</p>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script type="module" src="src/main.js"></script>
+</body></html>
